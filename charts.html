@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Charts | DMA Students and Caffeine</title>
+    <!-- This same stylesheet is used by all four pages. -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>DMA Students and Caffeine - Survey</h1>
+    <p>CS 111 – Project 03</p>
+    <!-- Keep this navigation menu on every page. -->
+    <p>
+        <a href="index.html">Home</a> |
+        <a href="analysis.html">Data and Analysis</a> |
+        <a href="charts.html">Charts</a> |
+        <a href="results.html">Results and Conclusions</a>
+    </p>
+    <hr>
+
+    <h2>Survey Charts</h2>
+    <p>The chart values are entered manually in the JavaScript code.</p>
+
+    <!-- Load the Chart.js library before creating any charts. -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+	<h3>Reasons for Caffeine Consumption</h3>
+	<p>Why do students use caffeine?</p>
+	
+    <canvas width="500" height="400" id="reasonsChart" role="img" aria-label="Reasons for caffeine consumption. ">Reasons for caffeine consumption.</canvas>
+
+    <script>
+	// Chart 1: Pie chart. Labels and data must be in the same order.
+	new Chart (document.getElementById('reasonsChart'), {
+		type: 'pie',
+		data: {
+			labels: ["Don't", "Focus", "Energy", "Taste", "Feeling", "Other"],
+			datasets: [{
+				label: 'Number of Students who gave reason',
+				data: [3, 1, 6, 8, 1, 1],
+				backgroundColor: ['#8e0f1d','#d17204','#e5ac3b','#969f83','#132404','#842c5c'],
+				}]
+			},
+			options: {
+                // Use the width and height specified in the canvas tag.
+                responsive: false,
+                plugins: {
+                    title: { display: true, text: 'Common Reasons' },
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+ </script>
+ 
+	<h3>Sources of Caffeine</h3>
+	<p>Most popular sources of caffeine among DMA students</p>
+	
+    <canvas width="500" height="400" id="sourceChart" role="img" aria-label="Most popular caffeine sources for DMA. ">Most popular caffeine sources for DMA.</canvas>
+
+    <script>
+        // Chart 2: Pie chart. Labels and data must be in the same order.
+        new Chart(document.getElementById('sourceChart'), {
+            type: 'pie',
+            data: {
+                labels: ["None", "Black Coffee", "Tea", "Lattes", "Instant", "Monster", "Alani", "Redbull", "flrt", "Celcuis", "Starbucks", "Gum", "Pills", "Other"],
+                datasets: [{
+                    label: 'Number of Students Consuming',
+                    data: [3, 4, 4, 5, 0, 3, 0, 2, 0, 0, 1, 0, 1, 3],
+                    backgroundColor: ['#8e0f1d','#bb2034','#d17204','#e5ac3b','#00000','#969f83','#00000','#474c32','#00000','#00000','#132404','#00000','#842c5c','#6c2132']
+                }]
+            },
+            options: {
+                // Use the width and height specified in the canvas tag.
+                responsive: false,
+                plugins: {
+                    title: { display: true, text: 'Popular Caffeine Sources' },
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+    </script>
+
+    <h3>Caffeine Consumption vs Sleep</h3>
+    <p>Average mg of caffeine daily compared to hours of sleep each night.</p>
+
+    <canvas width="500" height="240" id="hoursChart" role="img" aria-label="Average hours per week for each major category.">Average hours per week for each major category.</canvas>
+
+    <script>
+          // Chart 3: Bar chart using averages calculated from the dataset.
+        new Chart(document.getElementById('hoursChart'), {
+            type: 'bar',
+            data: {
+                labels: ["6","6","6","6","6","7","7","7","7","7","7","8","8","8","8"],
+                datasets: [{
+                    label: 'Average mg daily',
+                    data: [0,100,200,200,200,160,100,100,155,0,0,0,52,100,0],
+                    backgroundColor: '#8e0f1d'
+                }]
+            },
+            options: {
+                // Use the width and height specified in the canvas tag.
+                responsive: false,
+                plugins: {
+                    title: { display: true, text: 'Hours of Sleep' },
+                    legend: { display: false }
+                },
+                scales: { y: { beginAtZero: true, title: { display: true, text: 'Average mg Daily' } } }
+            }
+        });
+    </script>
+
+    <hr>
+    <p></p>
+</body>
+</html>
+
